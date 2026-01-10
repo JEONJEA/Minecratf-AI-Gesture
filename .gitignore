@@ -1,0 +1,19 @@
+# 가상환경 폴더 제외
+ABC_practice/
+venv/
+
+# 설정 파일 및 캐시 제외
+.env
+__pycache__/
+*.pyc
+
+# 대용량 모델 파일 (필요시 제외)
+*.task
+
+# Node.js 종속성 제외
+node_modules/
+
+# 로그 및 기타 파일
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
