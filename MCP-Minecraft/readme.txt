@@ -1,14 +1,9 @@
-파이썬 버전 3.11의 가상환경 생성하고 실행하기
-py -3.11 –m venv 가상환경이름
-가상환경이름\Scripts\Activate.ps1
+🪄 Minecraft-AI-Gesture Rehabilitation SystemMinecraft, LLM, MCP, MediaPipe Studio 제스처 인식을 활용한 발달장애 아동 맞춤형 재활 보조 시스템본 프로젝트는 신체 제약 및 발달장애 아동이 마인크래프트 가상 환경 내에서 마법 미션을 수행하며 즐겁게 손 제스처 재활 훈련을 할 수 있도록 돕는 지능형 시스템입니다.🌟 핵심 기능 (Key Features)1. 7종 제스처 기반 마법 미션동작 구성: Open_Palm, Victory, Thumb_Up, Thumb_Down, Closed_Fist, Pointing_Up, ILoveYou 등 7가지 제스처를 인식하여 문(Door)을 개방합니다.재활 목적: 각 동작은 손가락의 독립적 제어와 소근육 강화를 목적으로 설계되었습니다.2. 적응형 난이도 알고리즘실시간 조절: 사용자의 수행 결과(2회 연속 성공 시 상승, 2회 연속 실패 시 하락)를 분석하여 난이도를 1~3단계로 자동 조절합니다.운동량 증대: 난이도 단계에 따라 동일 미션을 완료하기 위한 제스처 반복 횟수가 1회에서 최대 3회까지 가변적으로 적용됩니다.3. Gemini 기반 AI 마법사 선생님지능형 코칭: Gemini 2.0 Flash 모델을 통해 아동의 동작 성공 여부에 따라 "마법 에너지가 차오르고 있어!"와 같은 따뜻한 격려와 가이드를 실시간으로 제공합니다.시각적 피드백: AI의 모든 코칭 멘트는 마인크래프트 채팅창 내 보라색 메시지로 출력되어 정서적 몰입감을 높입니다.4. 중립(Neutral) 상태 인식 필수화반복 운동 유도: 동작 사이 반드시 손을 내리는 '중립' 상태를 인식해야 다음 동작이 카운트되도록 설계하여, 실질적인 근육 수축-이완 반복 운동을 유도합니다.🛠 기술 스택 (Tech Stack)구분기술 스택언어Python 3.10+AI 모델Google Gemini 2.0 Flash비전 기술MediaPipe Studio Gesture Recognizer플랫폼Minecraft (Education Edition / Java with MCP)통신Model Context Protocol (MCP), TCP Socket🏗 시스템 아키텍처 (Architecture)detect.py: 웹캠을 통해 제스처를 감지하고 로컬 파일(current_gesture.txt)에 실시간으로 상태를 기록합니다.Server.py: 마인크래프트 월드와 연동하여 미션 성공 판정 및 난이도 조절 로직을 수행합니다.Host.py: Gemini AI 에이전트가 Server.py의 도구(Tools)를 활용하여 아이와 상호작용합니다.🚀 실행 방법 (Quick Start)사전 준비:마인크래프트 실행 및 전용 재활 미션 맵에 접속합니다..env 파일에 GEMINI_API_KEY를 설정합니다.시스템 가동:Bash# 1. 마인크래프트 제어 서버 실행
+python Server.py
 
-외부 라이브러리 설치
-pip install -r requirements.txt --user
-(pip install 설치시 --user를 붙혀 관리자 권한으로 설치할 것 (혹은 Anaconda Prompt 관리자 권한으로 실행))
+# 2. 제스처 인식 카메라 실행
+python detect.py
 
-.env 설정하기
-나의 gemini api key로 수정하고 저장 [필수]
-나의 ae와 cnt 이름으로 수정하고 저장 => 실습 제외, 응용하여 나의 프로젝트 진행 시 수정
-
-MCP 에이전트 실행
-python agent.py
+# 3. AI 코칭 호스트 실행
+python Host.py
+📝 프로젝트 정보연구 주제: 생성형 AI와 마인크래프트를 활용한 아동 맞춤형 재활 피드백 시스템개발자: 전제서 (Hanshin University)참고: 본 프로젝트는 2025 ABC 해커톤 출품작입니다.
