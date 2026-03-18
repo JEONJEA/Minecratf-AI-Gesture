@@ -11,11 +11,11 @@ MC_PORT = int(os.getenv("MC_PORT", "4711"))
 
 mcp = FastMCP("Therapy_Minecraft_Agent")
 
-today_total_success = 0 
-today_total_failure = 0 
-consecutive_success = 0      
-consecutive_failure = 0      
-current_difficulty = 1       
+today_total_success = 0
+today_total_failure = 0
+consecutive_success = 0
+consecutive_failure = 0
+current_difficulty = 1
 
 action_already_counted = False 
 

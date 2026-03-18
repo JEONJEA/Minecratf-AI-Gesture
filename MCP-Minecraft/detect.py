@@ -58,7 +58,7 @@ with GestureRecognizer.create_from_options(options) as recognizer:
         mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=frame)
         recognizer.recognize_async(mp_image, int(time.time() * 1000))
 
-        cv2.putText(frame, "REHAB MODE: Show Hand", (10, 50), 
+        cv2.putText(frame, "Show Hand", (10, 50), 
                     cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
         
         cv2.imshow('Rehab Support Cam', frame)
